@@ -1,0 +1,172 @@
+:root {
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #dbe2ea;
+  --brand: #1d4ed8;
+  --brand-dark: #1e3a8a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--brand-dark); text-decoration: none; }
+button, input { font: inherit; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.heroCard,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.homeHero,
+.compactHero { margin-bottom: 24px; }
+
+.heroCard h1 { margin: 8px 0 12px; font-size: 2.25rem; line-height: 1.1; }
+.panel h2 { margin-top: 0; }
+.eyebrow { display: inline-block; font-size: 0.85rem; color: var(--brand-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.mutedSmall { color: var(--muted); font-size: 0.92rem; }
+.bulletList { padding-left: 20px; color: var(--muted); }
+
+.ctaRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.primaryButton,
+.secondaryButton,
+button.primaryButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primaryButton {
+  background: var(--brand);
+  color: white;
+}
+
+.secondaryButton {
+  background: white;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.formLayout {
+  display: grid;
+  gap: 20px;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.fieldGrid label,
+.questionCard {
+  display: block;
+}
+
+.fieldGrid span { display: block; margin-bottom: 8px; font-weight: 600; }
+.fieldGrid input {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+}
+
+.questionList { display: grid; gap: 18px; }
+.questionCard { padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
+.questionTitle { margin-top: 0; font-weight: 700; }
+.optionList { display: grid; gap: 10px; }
+.optionCard {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdff;
+  cursor: pointer;
+}
+.optionCard.checked {
+  border-color: var(--brand);
+  background: rgba(29, 78, 216, 0.05);
+}
+.optionCard input { margin-top: 3px; }
+
+.progressWrap {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+.progressBar { height: 100%; background: linear-gradient(90deg, var(--brand), #60a5fa); }
+
+.scoreGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.scoreCard {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: #fbfdff;
+}
+.scoreLabel { display: block; color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+.scoreCard strong { font-size: 1.2rem; }
+
+.stickySummary { position: sticky; bottom: 16px; }
+.errorText { color: #b91c1c; font-weight: 700; }
+
+.dimensionList,
+.priorityGrid {
+  display: grid;
+  gap: 14px;
+}
+.dimensionRow,
+.priorityCard {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: #fbfdff;
+}
+.dimensionRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.dimensionMeta { display: grid; gap: 4px; text-align: right; color: var(--muted); }
+.resultsPage { display: grid; gap: 20px; }
+.backLink { margin-top: 12px; }
+code { background: #eff6ff; padding: 2px 6px; border-radius: 6px; }
+
+@media (max-width: 720px) {
+  .heroCard h1 { font-size: 1.8rem; }
+  .dimensionRow { flex-direction: column; align-items: flex-start; }
+  .dimensionMeta { text-align: left; }
+}
